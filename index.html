@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteHub – Good Food. Great Mood.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#052D16;--g2:#073A1B;--g3:#0B481F;--o:#FF7900;--o2:#FF8A00;--cream:#FFF9EF;--ink:#172019;--mut:#77736B;--bd:#EEE9DF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,h4,button,.nav a,.logo{font-family:Poppins,sans-serif}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;font:inherit}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--g1);color:#fff;height:62px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:none;padding:0 24px}
+.logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:700;color:#fff}
+.logo svg{color:var(--o);font-size:34px}.logo b{color:var(--o)}
+.nav{display:flex;gap:34px}
+.nav a{font-size:14px;font-weight:500;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav a:hover,.nav a.on{border-color:var(--o)}
+.hr{display:flex;align-items:center;gap:20px}
+.ib{background:none;color:#fff;font-size:20px;display:flex;position:relative}
+.cnt{position:absolute;top:-8px;right:-10px;background:var(--o);font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;font-weight:600}
+.btn{background:var(--o);color:#fff;border-radius:999px;font-weight:600;font-size:14px;padding:10px 18px;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.btn:hover{background:var(--o2);transform:translateY(-1px)}
+.burger{display:none}
+#sbar{display:none;background:var(--g2);padding:10px 24px}
+#sbar.open{display:block}
+#sbar input{width:100%;max-width:520px;display:block;margin:auto;padding:10px 16px;border-radius:999px;border:0;font:inherit}
+/* hero */
+.hero{margin:10px;height:72px;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 100px;color:#fff;background:linear-gradient(90deg,#0a1a0e,#1c2a12 55%,#7a3b0a)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,10,.92),rgba(5,20,10,.55) 55%,rgba(5,20,10,.2))}
+.hero>*:not(img){position:relative;z-index:1}
+.hero h1{font-size:20px}.hero h1 span{color:var(--o)}
+.hero p{font-size:12px;opacity:.9}
+.hero .btn{padding:8px 16px;font-size:13px;border:1px solid rgba(255,255,255,.4)}
+/* sections */
+section{padding:34px 0 8px}
+.sh{text-align:center;margin-bottom:22px}
+.sh h2{font-size:32px;color:var(--g1);display:inline-flex;align-items:center;gap:18px}
+.sh h2 em{font-style:normal;color:var(--o)}
+.sh h2:before,.sh h2:after{content:"";width:76px;height:2px;background:var(--o)}
+.sh p{color:var(--mut);font-size:14px;margin-top:2px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 16px rgba(5,45,22,.08);transition:.3s;position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(5,45,22,.15)}
+.ph{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#c2410c,#f59e0b);display:grid;place-items:center;font-size:54px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .ph img,.cat:hover img{transform:scale(1.06)}
+.card .ph{height:150px}
+.badge{position:absolute;top:8px;left:8px;z-index:2;background:#E8341C;color:#fff;font:600 12px Poppins;padding:3px 10px;border-radius:6px}
+.card h3{font-size:15px;margin:12px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:flex-end}
+.price{font:700 18px Poppins;color:var(--g3)}
+.rate{font-size:12px;display:flex;align-items:center;gap:4px;margin-top:4px}
+.rate svg{color:var(--o);fill:var(--o);font-size:13px}
+.rate span{color:var(--mut)}
+.cart{width:38px;height:38px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-size:17px;transition:.2s}
+.cart:hover{background:var(--o2);transform:scale(1.1)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:20px}
+/* categories */
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{position:relative;height:120px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:42px;color:#fff;cursor:pointer;border:0;text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.4s}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.8))}
+.cat span{position:absolute;bottom:8px;left:0;right:0;text-align:center;z-index:2;font:600 15px Poppins}
+.cat.on{outline:3px solid var(--o)}
+/* offer */
+.offer{background:radial-gradient(circle at 70% 50%,var(--g3),var(--g1) 70%);border-radius:16px;min-height:175px;display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:center;gap:10px;padding:0 40px;color:#fff;overflow:hidden;position:relative;margin-top:30px}
+.offer small{font:600 22px Poppins;color:var(--o)}
+.offer h2{font-size:44px;line-height:1.1}.offer h2 em{font-style:normal;color:var(--o)}
+.offer p{margin:4px 0 12px;font-weight:500}
+.script{font:600 38px/1 Caveat,cursive;transform:rotate(-6deg);text-align:center}
+.script:after{content:"";display:block;width:100px;height:4px;background:var(--o);border-radius:4px;margin:8px auto 0}
+.offer .ph{height:175px;border-radius:0;background:none;margin-right:-40px}
+.offer .ph img{border-radius:50% 0 0 50%/60% 0 0 60%}
+/* testimonials */
+.tview{overflow:hidden}
+.ttrack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{background:#fff;border-radius:14px;padding:16px;display:flex;gap:16px;align-items:center;box-shadow:0 4px 16px rgba(5,45,22,.08);animation:fi .5s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.av{width:92px;height:92px;border-radius:50%;background:var(--g3);color:#fff;display:grid;place-items:center;font:600 28px Poppins;overflow:hidden;position:relative;flex:none}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc .q{color:var(--o);font:700 34px/0.8 Georgia}
+.tc p{font-size:13.5px;margin:2px 0 8px}
+.tc h4{font-size:13px}
+.stars{display:flex;color:var(--o);gap:2px}.stars svg{fill:var(--o);font-size:14px}
+.dots{display:flex;justify-content:center;gap:8px;margin:18px 0 30px}
+.dots button{width:12px;height:12px;border-radius:50%;background:#d9d5cc}
+.dots button.on{background:var(--o)}
+/* footer */
+footer{background:linear-gradient(180deg,var(--g2),var(--g1));color:#fff;position:relative;margin-top:30px}
+.wave{position:absolute;top:-39px;left:0;width:100%;height:40px}
+.fmain{display:grid;grid-template-columns:27% 1fr 1fr 1.25fr 1fr;padding:46px 0 40px;min-height:340px;position:relative;z-index:1}
+.fcol{padding:0 26px;border-left:1px solid rgba(255,255,255,.15)}
+.fcol:first-child{border:0;padding-left:0}
+.fcol h4{font-size:17px;margin-bottom:20px;position:relative}
+.fcol h4:after{content:"";position:absolute;left:0;bottom:-8px;width:30px;height:3px;background:var(--o);border-radius:3px}
+.fcol ul{list-style:none;display:grid;gap:13px}
+.fcol li a,.ct{display:flex;align-items:center;gap:14px;font-size:14px;transition:.2s}
+.fcol li a:hover{color:var(--o);transform:translateX(3px)}
+.fcol li svg,.ct svg{font-size:18px}
+.ct{align-items:flex-start;margin-bottom:14px}
+.fb .logo{font-size:36px}.fb .logo svg{font-size:52px}
+.fb h3{margin:6px 0 12px;font-size:16px}
+.fb p{font-size:14.5px;line-height:1.55;max-width:260px}
+.soc{display:flex;gap:10px;margin-top:22px}
+.soc a{width:34px;height:34px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:15px;transition:.2s}
+.soc a:hover{background:var(--o);border-color:var(--o)}
+.nl h5{font:600 13px Poppins;margin:18px 0 8px}
+.nl form{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden;background:var(--g1)}
+.nl input{flex:1;min-width:0;background:none;border:0;color:#fff;padding:10px;font:13px Inter}
+.nl input::placeholder{color:#fff;opacity:.85}
+.nl button{background:var(--o);color:#fff;width:42px;display:grid;place-items:center;font-size:17px}
+#nmsg{font-size:12px;margin-top:6px;min-height:16px}
+.pay{display:flex;gap:10px;margin-bottom:26px}
+.pay span{height:34px;min-width:58px;padding:0 8px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-style:italic}
+.visa{background:#fff;color:#1a1f71;font:800 italic 17px Poppins}
+.mc{background:#111;position:relative}.mc:before,.mc:after{content:"";width:20px;height:20px;border-radius:50%;background:#eb001b;position:absolute;left:12px}.mc:after{background:#f79e1b;left:24px;mix-blend-mode:screen;opacity:.95}
+.verve{background:#111;color:#fff;font:700 15px Poppins}.verve b{color:#e8341c}
+.sec{display:flex;gap:12px;align-items:center}.sec svg{font-size:38px;color:#3fae5a}
+.sec b{display:block;font:600 13px Poppins}.sec small{font-size:11px;opacity:.85}
+.leaf{position:absolute;bottom:50px;font-size:90px;opacity:.5;color:#2f8a43;z-index:0}
+.leaf.l{left:-10px;transform:rotate(-25deg)}.leaf.r{right:-10px;transform:rotate(25deg) scaleX(-1)}
+.fbar{background:#031f0f;position:relative;z-index:1}
+.fbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-size:13px;flex-wrap:wrap}
+.fbar nav{display:flex;gap:14px}.fbar nav a+a:before{content:"|";margin-right:14px;opacity:.6}
+.fbar nav a:hover{color:var(--o)}
+.fbar .sl{font:600 26px Caveat,cursive;color:var(--o);border-bottom:2px solid var(--o)}
+/* drawer & toast */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#ov.open{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--cream);z-index:100;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+#dr.open{transform:none}
+.dh{background:var(--g1);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.dh button{background:none;color:#fff;font-size:22px}
+#items{flex:1;overflow:auto;padding:16px}
+.it{display:flex;gap:12px;background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;align-items:center}
+.it .ph{width:60px;height:60px;font-size:26px;flex:none}
+.it div:nth-child(2){flex:1;font:600 13px Poppins}.it small{display:block;color:var(--g3);font-size:13px}
+.q2{display:flex;align-items:center;gap:8px}
+.q2 button{width:26px;height:26px;border-radius:50%;background:var(--bd);font-weight:700}
+.rm{background:none!important;color:#c0392b}
+.df{padding:16px 20px;border-top:1px solid var(--bd)}
+.df .row{margin-bottom:12px;font:600 16px Poppins;align-items:center}
+.df .btn{width:100%;justify-content:center}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:var(--g1);color:#fff;padding:12px 22px;border-radius:999px;transition:.3s;z-index:120;font-size:14px}
+#toast.show{transform:translate(-50%,0)}
+
+#md{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:110;display:none;place-items:center;padding:16px}#md.open{display:grid}
+.mb{background:#fff;border-radius:16px;padding:26px;width:min(420px,100%);max-height:90vh;overflow:auto;position:relative}
+.mx{position:absolute;top:10px;right:14px;background:none;font-size:26px}
+.mb h3{color:var(--g1);font-size:22px;margin-bottom:8px}
+.mb input,.mb textarea{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;font:14px Inter;margin-bottom:10px;background:var(--cream)}
+.ms{font-size:13px;color:#b42318;margin-bottom:10px}.ms.ok{color:var(--g3)}
+.sw{font-size:13px;text-align:center;margin-top:12px}.sw a{color:var(--o);font-weight:600}
+.tabs{display:flex;gap:8px;margin:10px 0 16px}.tabs button{flex:1;padding:9px;border-radius:999px;background:var(--bd);font-weight:600;font-size:13px}.tabs .on{background:var(--g1);color:#fff}
+.od{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.5}.od b{font-family:Poppins}
+.st{float:right;background:#fff3e0;color:var(--o);padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;text-transform:capitalize}
+#abtn.in:after{content:"";position:absolute;top:-3px;right:-4px;width:9px;height:9px;border-radius:50%;background:#3fae5a;border:2px solid var(--g1)}
+.lo{background:none;color:#b42318;font-weight:600;margin-top:12px;width:100%}
+.btn:disabled{opacity:.6}
+/* responsive */
+@media(max-width:1024px){
+.grid4{grid-template-columns:repeat(2,1fr)}.grid6{grid-template-columns:repeat(3,1fr)}
+.ttrack{grid-template-columns:1fr}.offer{grid-template-columns:1fr 1fr;padding:20px 30px}.offer .script{display:none}
+.fmain{grid-template-columns:repeat(3,1fr);row-gap:36px}.fcol:nth-child(4){border-left:0;padding-left:0}.fcol:nth-child(3){border-left:1px solid rgba(255,255,255,.15)}
+.fcol:first-child{grid-column:1/-1}.nav{gap:20px}}
+@media(max-width:760px){
+.nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--g1);flex-direction:column;gap:0;padding:8px 24px 16px}
+.nav.open{display:flex}.nav a{padding:12px 0}.burger{display:flex}.hr .btn.hide{display:none}
+.hero{height:100px;padding:0 14px 0 60px}.hero h1{font-size:16px}.hero p{font-size:11px}
+.sh h2{font-size:22px;gap:10px}.sh h2:before,.sh h2:after{width:28px}
+.grid4,.grid6{grid-template-columns:repeat(2,1fr);gap:12px}.card .ph{height:110px}.card h3{font-size:13px}.price{font-size:15px}
+.cat{height:100px}.offer{grid-template-columns:1fr;padding:24px}.offer .ph{display:none}.offer h2{font-size:34px}
+.tc{flex-direction:row}.av{width:64px;height:64px;font-size:20px}
+.fmain{grid-template-columns:1fr 1fr;padding-top:36px}.fcol{padding:0 14px 0 0;border:0!important}
+.fcol:first-child,.fcol:nth-child(4),.fcol:nth-child(5){grid-column:1/-1}
+.fbar .wrap{flex-direction:column;text-align:center}.fbar nav{flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 2-7.5A4 4 0 0 1 16 6a4 4 0 0 1 2 8v5H6z"/><path d="M6 17h12"/></svg>Taste<b>Hub</b></a>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#home" class="on">Home</a><a href="#menu">Menu</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hr">
+   <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <button class="ib" id="abtn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+   <button class="ib" id="cbtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span class="cnt" id="cnt">0</span></button>
+   <a class="btn hide wa" href="https://wa.me/2348105072726" target="_blank" rel="noopener">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   <button class="ib burger" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+ </div>
+ <div id="sbar"><input id="q" type="search" placeholder="Search dishes, e.g. jollof" aria-label="Search dishes"></div>
+</header>
+
+<main id="home">
+ <div class="hero">
+  <img src="images/hero.jpg" alt="Jollof rice with grilled chicken and vegetables" onerror="this.remove()">
+  <div><h1>Delicious Food, <span>Great Mood!</span></h1><p>Freshly prepared. Always delicious.</p></div>
+  <a class="btn wa" href="https://wa.me/2348105072726" target="_blank" rel="noopener">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </div>
+
+ <section id="popular"><div class="wrap">
+  <div class="sh"><h2>Our Popular <em>Dishes</em></h2><p>Made with love, served with care.</p></div>
+  <div class="grid4" id="dishes"></div>
+ </div></section>
+
+ <section id="menu"><div class="wrap">
+  <div class="sh"><h2>Food <em>Categories</em></h2><p>Explore our delicious menu categories.</p></div>
+  <div class="grid6" id="cats"></div>
+ </div></section>
+
+ <div class="wrap"><div class="offer">
+  <div><small>Special Offer</small><h2>Get <em>20%</em> OFF</h2><p>on all orders this week!</p><a class="btn wa" href="https://wa.me/2348105072726" target="_blank" rel="noopener">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+  <div class="script">Good Food<br>Good Life!</div>
+  <div class="ph"><img src="images/offer.jpg" alt="Jollof rice with grilled chicken on a dark plate" onerror="this.remove()"></div>
+ </div></div>
+
+ <section id="about"><div class="wrap">
+  <div class="sh"><h2>What Our <em>Customers Say</em></h2><p>Real people. Real reviews.</p></div>
+  <div class="tview"><div class="ttrack" id="tt"></div></div>
+  <div class="dots" id="dots"></div>
+ </div></section>
+</main>
+
+<footer id="contact">
+ <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" style="stroke:none;fill:#073A1B"><path d="M0 40V18C240 0 480 36 720 22s480-20 720 2V40z"/></svg>
+ <svg class="leaf l" viewBox="0 0 24 24" style="fill:#2f8a43;stroke:none"><path d="M3 21C3 9 10 3 21 3c0 11-6 18-18 18z"/></svg>
+ <svg class="leaf r" viewBox="0 0 24 24" style="fill:#2f8a43;stroke:none"><path d="M3 21C3 9 10 3 21 3c0 11-6 18-18 18z"/></svg>
+ <div class="wrap fmain">
+  <div class="fcol fb">
+   <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 2-7.5A4 4 0 0 1 16 6a4 4 0 0 1 2 8v5H6z"/><path d="M6 17h12"/></svg>Taste<b>Hub</b></a>
+   <h3>Good Food. Great Mood.</h3>
+   <p>We bring you delicious meals made with fresh ingredients, excellent service and a smile.</p>
+   <div class="soc">
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+    <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+    <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol"><h4>Quick Links</h4><ul>
+   <li><a href="#home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>Home</a></li>
+   <li><a href="#menu"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 3 3v7M8 3v8M20 3c-3 2-3 8 0 10v8"/></svg>Menu</a></li>
+   <li><a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>About Us</a></li>
+   <li><a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a></li>
+   <li><a class="wa" href="https://wa.me/2348105072726" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/></svg>Order Online</a></li></ul></div>
+  <div class="fcol"><h4>Our Menu</h4><ul id="fmenu"></ul></div>
+  <div class="fcol"><h4>Get In Touch</h4>
+   <div class="ct"><svg viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3l2 5-2 1.5a12 12 0 0 0 6 6L16 13z"/></svg>+234 812 345 6789</div>
+   <div class="ct"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>123 Food Street,<br>Lagos, Nigeria</span></div>
+   <div class="ct"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>hello@tastehub.com</div>
+   <div class="nl"><h5>Subscribe to our newsletter</h5>
+    <form id="nf" novalidate><input id="em" type="email" placeholder="Enter your email" aria-label="Email address"><button aria-label="Subscribe"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg></button></form><div id="nmsg" role="status"></div></div>
+  </div>
+  <div class="fcol"><h4>We Accept</h4>
+   <div class="pay"><span class="visa">VISA</span><span class="mc" aria-label="Mastercard"></span><span class="verve">Ver<b>v</b>e</span></div>
+   <div class="sec"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Secure &amp; Trusted</b><small>100% Secure Payments</small></div></div>
+  </div>
+ </div>
+ <div class="fbar"><div class="wrap">
+  <span>© 2025 TasteHub. All rights reserved.</span>
+  <nav><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a></nav>
+  <span class="sl">Eat Well. Live Happy.</span>
+ </div></div>
+</footer>
+
+<div id="ov"></div>
+<aside id="dr" aria-label="Shopping cart">
+ <div class="dh"><h3>Your Cart</h3><button id="cx" aria-label="Close cart">×</button></div>
+ <div id="items"></div>
+ <div class="df"><div class="row"><span>Total</span><span id="tot">₦0</span></div><button class="btn" id="chk">Order on WhatsApp</button></div>
+</aside>
+<div id="md" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const FOODS=[
+ {id:1,name:"Jollof Rice & Chicken",price:3500,rate:4.8,rev:"1.2k",cat:"Rice Dishes",img:"jollof.jpg",e:"🍛",badge:"Best Seller"},
+ {id:2,name:"Fried Rice & Prawns",price:4000,rate:4.7,rev:"856",cat:"Rice Dishes",img:"fried-rice.jpg",e:"🍤"},
+ {id:3,name:"Grilled Fish & Plantain",price:5000,rate:4.8,rev:"732",cat:"Grills",img:"fish.jpg",e:"🐟"},
+ {id:4,name:"Chicken Stew & Rice",price:3500,rate:4.9,rev:"980",cat:"Rice Dishes",img:"stew.jpg",e:"🍲"},
+ {id:5,name:"Egusi Soup & Pounded Yam",price:4500,rate:4.8,rev:"640",cat:"Swallows",img:"egusi.jpg",e:"🥣"},
+ {id:6,name:"Pepper Soup",price:3000,rate:4.6,rev:"410",cat:"Soups",img:"soup.jpg",e:"🍲"},
+ {id:7,name:"Suya Skewers",price:2500,rate:4.9,rev:"1.1k",cat:"Grills",img:"suya.jpg",e:"🍢"},
+ {id:8,name:"Beef Samosas",price:1500,rate:4.5,rev:"298",cat:"Snacks",img:"samosa.jpg",e:"🥟"},
+ {id:9,name:"Fresh Fruit Juice",price:1200,rate:4.7,rev:"512",cat:"Drinks",img:"juice.jpg",e:"🧃"}];
+const CATS=[["Rice Dishes","rice.jpg","🍛"],["Swallows","swallows.jpg","🍚"],["Soups","soups.jpg","🥣"],["Grills","grills.jpg","🍗"],["Snacks","snacks.jpg","🥟"],["Drinks","drinks.jpg","🧃"]];
+const REVIEWS=[
+ ["Adaora Chinedu","The food is amazing! Always fresh and delivered on time. Highly recommended!","adaora.jpg"],
+ ["David Okafor","TasteHub never disappoints. The jollof rice is the best!","david.jpg"],
+ ["Chioma Eze","Great service and delicious food. I'll definitely order again!","chioma.jpg"]];
+const star='<svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+const naira=n=>"₦"+n.toLocaleString();
+const img=(f,alt)=>`<img src="images/${f}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
+let cat=null,term="",cart={};
+
+function renderDishes(){
+ let list=FOODS.filter(f=>(!cat||f.cat===cat)&&f.name.toLowerCase().includes(term));
+ if(!cat&&!term)list=list.slice(0,4);
+ $("#dishes").innerHTML=list.map(f=>`<article class="card"><div class="ph">${f.badge?`<span class="badge">${f.badge}</span>`:""}${f.e}${img(f.img,f.name)}</div>
+ <h3>${f.name}</h3><div class="row"><div><div class="price">${naira(f.price)}</div><div class="rate">${star}<b>${f.rate}</b><span>(${f.rev})</span></div></div>
+ <button class="cart" data-id="${f.id}" aria-label="Add ${f.name} to cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></button></div></article>`).join("")||'<p class="empty">No dishes found. Try another search or category.</p>';
+}
+$("#cats").innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}"><span style="position:static;font:inherit">${c[2]}</span>${img(c[1],c[0])}<span>${c[0]}</span></button>`).join("");
+$("#fmenu").innerHTML=CATS.map(c=>`<li><a href="#menu" data-c="${c[0]}"><span>${c[2]}</span>${c[0]}</a></li>`).join("");
+function setCat(c){cat=cat===c?null:c;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("on",b.dataset.c===cat));renderDishes();$("#popular").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-c]");if(c){if(c.tagName==="A")e.preventDefault();setCat(c.dataset.c)}
+ const a=e.target.closest(".cart");if(a)add(+a.dataset.id);
+});
+/* cart */
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2000)}
+function add(id){cart[id]=(cart[id]||0)+1;drawCart();toast(FOODS.find(f=>f.id===id).name+" added to cart")}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];drawCart()}
+function drawCart(){
+ const ids=Object.keys(cart);let total=0,n=0;
+ $("#items").innerHTML=ids.map(i=>{const f=FOODS.find(x=>x.id==i),q=cart[i];total+=f.price*q;n+=q;
+  return `<div class="it"><div class="ph">${f.e}${img(f.img,f.name)}</div><div>${f.name}<small>${naira(f.price*q)}</small></div>
+  <div class="q2"><button onclick="chg(${i},-1)" aria-label="Decrease">−</button>${q}<button onclick="chg(${i},1)" aria-label="Increase">+</button><button class="rm" onclick="chg(${i},-cart[${i}])" aria-label="Remove">🗑</button></div></div>`}).join("")||'<p class="empty">Your cart is empty. Add a dish to get started.</p>';
+ $("#tot").textContent=naira(total);$("#cnt").textContent=n;
+}
+const dr=o=>{$("#dr").classList.toggle("open",o);$("#ov").classList.toggle("open",o)};
+$("#cbtn").onclick=()=>dr(true);$("#cx").onclick=$("#ov").onclick=()=>dr(false);
+const WA="2348105072726";
+const SB_URL="https://cclehmeqrmhskdcbleiw.supabase.co",SB_KEY="sb_publishable_8xxSYJ8jQN4Mw3UgARS4Vw_P2NW1piw";
+const fromConfirm=/access_token|type=signup|type=email/.test(location.hash);
+let sb=null,user=null,prof={},shown=false;
+try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.error(e)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=$("#md");
+function modal(h){md.innerHTML=`<div class="mb"><button class="mx" onclick="closeM()" aria-label="Close">×</button>${h}</div>`;md.classList.add("open")}
+function closeM(){md.classList.remove("open")}
+md.onclick=e=>{if(e.target===md)closeM()};
+function say(t,ok){const m=$("#am");if(m){m.textContent=t;m.className="ms"+(ok?" ok":"")}}
+function authView(mode="login",msg=""){
+ const su=mode==="signup";
+ modal(`<h3>${su?"Create your account":"Welcome back"}</h3><p class="ms" id="am"></p>
+ <form id="af">${su?'<input name="name" placeholder="Full name" required><input name="phone" type="tel" placeholder="Phone (WhatsApp)" required>':""}
+ <input name="email" type="email" placeholder="Email" required autocomplete="email"><input name="pw" type="password" placeholder="Password (min 6 characters)" minlength="6" required autocomplete="${su?"new-password":"current-password"}">
+ <button class="btn" style="width:100%;justify-content:center">${su?"Sign up":"Log in"}</button></form>
+ <p class="sw">${su?"Already have an account?":"New here?"} <a href="#" onclick="authView('${su?"login":"signup"}');return false">${su?"Log in":"Create account"}</a></p>`);
+ if(msg)say(msg,1);
+ $("#af").onsubmit=async e=>{
+  e.preventDefault();if(!sb){say("Login service failed to load. Check your internet connection.");return}
+  const f=new FormData(e.target),b=e.target.querySelector("button"),email=f.get("email").trim();b.disabled=true;
+  try{
+   if(su){
+    const {data,error}=await sb.auth.signUp({email,password:f.get("pw"),options:{emailRedirectTo:location.href.split("#")[0],data:{full_name:f.get("name").trim(),phone:f.get("phone").trim()}}});
+    if(error)throw error;
+    if(data.session){closeM();toast("Account created. Welcome!")}
+    else if(data.user&&data.user.identities&&!data.user.identities.length)throw new Error("This email is already registered. Please log in.");
+    else say("Almost done! We sent a link to "+email+". Tap Confirm in that email to come back here signed in.",1);
+   }else{
+    const {error}=await sb.auth.signInWithPassword({email,password:f.get("pw")});
+    if(error)throw error;closeM();toast("Logged in");
+   }
+  }catch(err){say(err.message)}
+  b.disabled=false;
+ };
+}
+async function loadProf(){
+ const {data}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ prof=data||{full_name:user.user_metadata?.full_name||"",phone:user.user_metadata?.phone||"",address:""};
+}
+async function profileView(tab="profile",msg=""){
+ if(!user)return authView();
+ modal(`<h3>My Account</h3><div class="tabs"><button class="${tab==="profile"?"on":""}" onclick="profileView('profile')">Profile</button><button class="${tab==="orders"?"on":""}" onclick="profileView('orders')">My Orders</button></div><p class="ms ${msg?"ok":""}" id="am">${esc(msg)}</p><div id="pc">Loading…</div>`);
+ if(tab==="profile"){
+  await loadProf();
+  $("#pc").innerHTML=`<form id="pf"><input value="${esc(user.email)}" disabled aria-label="Email"><input name="name" placeholder="Full name" value="${esc(prof.full_name)}" required><input name="phone" type="tel" placeholder="Phone (WhatsApp)" value="${esc(prof.phone)}"><textarea name="address" rows="3" placeholder="Delivery address">${esc(prof.address)}</textarea><button class="btn" style="width:100%;justify-content:center">Save profile</button></form><button class="lo" onclick="logout()">Log out</button>`;
+  $("#pf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+   const {error}=await sb.from("profiles").upsert({id:user.id,full_name:f.get("name").trim(),phone:f.get("phone").trim(),address:f.get("address").trim()});
+   if(error)say(error.message);else{say("Profile saved.",1);toast("Profile saved")}};
+ }else{
+  const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false});
+  $("#pc").innerHTML=error?`<p class="ms">Couldn't load orders: ${esc(error.message)}</p>`:(data.length?data.map(o=>`<div class="od"><span class="st">${esc(o.status)}</span><b>Order #${o.id}</b><br><small>${new Date(o.created_at).toLocaleString()}</small><br>${o.items.map(i=>`${i.qty} × ${esc(i.name)}`).join("<br>")}<br><b>${naira(o.total)}</b></div>`).join(""):'<p class="empty">No orders yet. Pick a dish and place your first order!</p>');
+ }
+}
+async function logout(){await sb.auth.signOut();closeM();toast("Logged out")}
+$("#abtn").onclick=()=>user?profileView():authView();
+if(sb)sb.auth.onAuthStateChange((ev,s)=>{
+ user=s?.user||null;$("#abtn").classList.toggle("in",!!user);
+ if(ev==="SIGNED_IN"&&fromConfirm&&!shown){shown=true;history.replaceState(null,"",location.pathname+location.search);toast("Email confirmed. Welcome to TasteHub!");setTimeout(()=>profileView("profile","Email confirmed! Add your delivery address so we can deliver your orders."),400)}
+});
+function waURL(items,total){
+ let t="Hello TasteHub, I'd like to place an order.";
+ if(items){t="Hello TasteHub, I'd like to order:\n"+items.map(i=>`• ${i.qty} x ${i.name} - ${naira(i.price*i.qty)}`).join("\n")+`\n\nTotal: ${naira(total)}\n\nName: ${prof.full_name||""}\nPhone: ${prof.phone||""}\nAddress: ${prof.address||""}\n\nPlease confirm availability and delivery.`}
+ return `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+}
+async function checkout(){
+ if(!Object.keys(cart).length){toast("Add a dish before checking out.");return}
+ if(!user){dr(false);authView("login","Please log in or sign up to place your order. Your cart is saved.");return}
+ const w=window.open("about:blank","_blank");
+ await loadProf();
+ if(!prof.address){if(w)w.close();dr(false);profileView("profile","Add your delivery address, then tap Order on WhatsApp again.");return}
+ const items=Object.keys(cart).map(i=>{const f=FOODS.find(x=>x.id==i);return{id:f.id,name:f.name,price:f.price,qty:cart[i]}});
+ const total=items.reduce((a,i)=>a+i.price*i.qty,0);
+ const {error}=await sb.from("orders").insert({user_id:user.id,items,total,address:prof.address,phone:prof.phone,status:"pending"});
+ if(error){if(w)w.close();toast("Couldn't save order: "+error.message);return}
+ const url=waURL(items,total);
+ cart={};drawCart();dr(false);toast("Order saved! Opening WhatsApp…");
+ if(w)w.location.href=url;else location.href=url;
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a.wa");if(a){e.preventDefault();if(Object.keys(cart).length)checkout();else window.open(waURL(),"_blank","noopener")}});
+$("#chk").onclick=checkout;
+/* header */
+$("#bg").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#bg").setAttribute("aria-expanded",o)};
+$("#nav").onclick=e=>{if(e.target.tagName==="A"){$("#nav").classList.remove("open");document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a===e.target))}};
+$("#sbtn").onclick=()=>{$("#sbar").classList.toggle("open");$("#q").focus()};
+$("#q").oninput=e=>{term=e.target.value.trim().toLowerCase();renderDishes();if(term)$("#popular").scrollIntoView({behavior:"smooth"})};
+/* newsletter: validates only, no backend */
+$("#nf").onsubmit=e=>{e.preventDefault();const m=$("#nmsg"),v=$("#em").value.trim();
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){m.style.color="#9be7a8";m.textContent="Email looks good. Newsletter signup isn't connected to a service yet."}
+ else{m.style.color="#ffb3a7";m.textContent="Enter a valid email address, like name@example.com."}};
+/* testimonials */
+let ti=0,tm;
+function drawT(){
+ const w=innerWidth<=1024?1:3,list=w===1?[REVIEWS[ti]]:REVIEWS;
+ $("#tt").innerHTML=list.map(r=>`<div class="tc"><div class="av">${r[0][0]}${img(r[2],r[0])}</div><div><span class="q">“</span><p>${r[1]}</p><h4>${r[0]}</h4><div class="stars">${star.repeat(5)}</div></div></div>`).join("");
+ $("#dots").innerHTML=REVIEWS.map((_,i)=>`<button class="${i===ti?"on":""}" data-t="${i}" aria-label="Review ${i+1}"></button>`).join("");
+}
+$("#dots").onclick=e=>{const b=e.target.closest("[data-t]");if(b){ti=+b.dataset.t;drawT()}};
+tm=setInterval(()=>{if(innerWidth<=1024){ti=(ti+1)%3;drawT()}},5000);
+addEventListener("resize",drawT);
+renderDishes();drawCart();drawT();
+</script>
+</body>
+</html>
